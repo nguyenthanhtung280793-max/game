@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bầu Cua Tôm Cá</title>
+<style>
+:root{--bg:#7a0f12;--bg2:#4a070a;--gold:#ffd25a;--tile:#fff4dc;--tile-ink:#3a1208;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#5c0b0e;--bg2:#2e0406;--tile:#f3e3c3}}
+:root[data-theme="dark"]{--bg:#5c0b0e;--bg2:#2e0406;--tile:#f3e3c3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 50% 0,var(--bg),var(--bg2));color:var(--gold);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+button{font:inherit;cursor:pointer}
+.screen{width:100%;max-width:480px;padding:14px}
+.hidden{display:none!important}
+#start{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+#start h1{font-size:2.4rem;margin:0;text-shadow:0 3px 0 #0006}
+#start .em{font-size:3.4rem;letter-spacing:6px}
+.play{background:var(--gold);color:#5a1500;border:0;border-radius:40px;padding:16px 56px;font-size:1.6rem;font-weight:800;box-shadow:0 6px 0 #b8861b;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.coins{background:#0005;border:2px solid var(--gold);border-radius:20px;padding:6px 14px;font-size:1.1rem}
+.stage{position:relative;width:320px;height:240px;margin:2px auto 0}
+.stage>svg{position:absolute;inset:0}
+.bub{position:absolute;left:208px;top:6px;background:#fff;color:#c8102e;font-weight:900;font-size:.95rem;padding:7px 12px;border-radius:14px;max-width:112px;text-align:center;line-height:1.15;box-shadow:0 3px 0 #0004}
+.bub::after{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.bub.pop{animation:pop .45s,bob 1s .45s infinite}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes bob{50%{transform:translateY(-4px) rotate(1.5deg)}}
+.shaker{position:absolute;left:125px;bottom:24px;width:70px;height:52px}
+.plate{position:absolute;left:0;bottom:0;width:70px;height:22px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fff,#d6deee 65%,#8b9cbd);border:2px solid #5f729a;box-shadow:0 4px 0 #0005}
+.bowl{position:absolute;left:10px;bottom:9px;width:50px;height:34px;border-radius:50px 50px 8px 8px/46px 46px 8px 8px;background:radial-gradient(circle at 35% 30%,#fff,#e9eefb 55%,#b7c4e2);border:2px solid #4c63a0;transition:transform .7s,opacity .7s;transform-origin:left bottom;overflow:hidden}
+.bowl::before{content:"";position:absolute;left:8px;right:8px;top:14px;height:3px;background:#2c4a9a;border-radius:3px;opacity:.55}
+.bowl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#9fb0d6}
+.bowl.lift{transform:translate(-40px,-60px) rotate(-35deg);opacity:0}
+.shaker.shake{animation:shake .22s linear infinite}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-8px,-12px) rotate(-6deg)}50%{transform:translate(8px,2px) rotate(5deg)}75%{transform:translate(-5px,-9px) rotate(-3deg)}100%{transform:translate(0,0)}}
+.openTxt{position:absolute;left:0;right:0;top:78px;text-align:center;font-size:2.6rem;font-weight:900;color:#ffe27a;text-shadow:0 3px 0 #b3000f,0 0 18px #ff9a1a;opacity:0;pointer-events:none}
+.openTxt.show{animation:zoom 1.6s}
+@keyframes zoom{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.25)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+.tray{display:flex;justify-content:center;gap:12px;margin:6px 0}
+.die{width:54px;height:54px;border-radius:12px;background:#fff;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 4px 0 #0004}
+.die.empty{background:#0004;border:2px dashed #ffd25a77;box-shadow:none;color:#ffd25a88;font-size:22px}
+.die.toss{animation:toss 1s cubic-bezier(.3,1.2,.5,1) backwards}
+.die:nth-child(2).toss{animation-delay:.12s}.die:nth-child(3).toss{animation-delay:.24s}
+@keyframes toss{0%{transform:translateY(-130px) scale(.3) rotate(0);opacity:0}35%{transform:translateY(-45px) scale(1.2) rotate(300deg);opacity:1}70%{transform:translateY(8px) scale(1) rotate(560deg)}100%{transform:none}}
+.timer{display:flex;align-items:center;gap:10px;font-weight:800;margin:4px 0}
+.timer .l{min-width:118px;font-size:.95rem}
+.bar{flex:1;height:12px;background:#0006;border-radius:8px;overflow:hidden;border:1px solid var(--gold)}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+.bar i.r{background:#ff5a3c}
+.msg{min-height:26px;text-align:center;font-weight:700;margin:2px 0 8px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{position:relative;background:var(--tile);color:var(--tile-ink);border:3px solid transparent;border-radius:14px;padding:8px 0 6px;text-align:center;font-weight:800;box-shadow:0 4px 0 #0005}
+.tile .e{font-size:2.2rem;line-height:1.1;display:block}
+.tile .b{display:block;min-height:20px;font-size:.85rem;color:#b3000f}
+.tile.win{border-color:#1a9b3c;animation:pulse .7s 3}
+.tile .x{position:absolute;top:2px;right:6px;font-size:.8rem;color:#1a9b3c}
+.tabs{display:flex;gap:6px;margin:12px 0 6px;flex-wrap:wrap;justify-content:center}
+.chip{background:#0005;color:var(--gold);border:2px solid var(--gold);border-radius:30px;padding:8px 13px;font-weight:700}
+.chip.on{background:var(--gold);color:#5a1500}
+.custom{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px}
+.custom input{width:140px;padding:9px 12px;border-radius:30px;border:2px solid var(--gold);background:#0005;color:var(--gold);font-size:1rem;text-align:center}
+.custom input::placeholder{color:#ffd25a99}
+.custom input.on{background:var(--gold);color:#5a1500}
+#clear{width:100%;border:0;border-radius:14px;padding:13px;font-size:1.05rem;font-weight:800;background:#fff4dc;color:#5a1500;box-shadow:0 4px 0 #b9a77f}
+#clear:disabled{opacity:.5}
+.info{text-align:center;font-size:.85rem;margin-top:8px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="screen" id="start">
+  <div class="em">🎃🦀🦐</div>
+  <h1>Bầu Cua Tôm Cá</h1>
+  <button class="play" id="go">Chơi</button>
+</div>
+
+<div class="screen hidden" id="game">
+  <div class="top"><span>Bầu Cua Tôm Cá</span><span class="coins">🪙 <b id="coins">10.000</b> xu</span></div>
+  <div class="stage">
+    <svg viewBox="0 0 320 240" aria-hidden="true">
+      <defs>
+        <radialGradient id="sk" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f7d2a8"/><stop offset=".6" stop-color="#dba070"/><stop offset="1" stop-color="#b87a4c"/></radialGradient>
+        <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#16213a"/><stop offset=".5" stop-color="#2b3d66"/><stop offset="1" stop-color="#16213a"/></linearGradient>
+        <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2c12"/></linearGradient>
+        <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#333"/><stop offset="1" stop-color="#000"/></linearGradient>
+      </defs>
+      <ellipse cx="160" cy="236" rx="150" ry="6" fill="#0005"/>
+      <path d="M62 240 Q66 150 112 134 Q160 120 208 134 Q254 150 258 240Z" fill="url(#sh)"/>
+      <path d="M140 126 L160 160 L180 126 Z" fill="#c68b5c"/>
+      <path d="M143 128 Q160 166 177 128" fill="none" stroke="#f2c230" stroke-width="2.5"/>
+      <circle cx="160" cy="157" r="3.5" fill="#f2c230"/>
+      <path d="M126 130 L142 124 L160 160 Z M194 130 L178 124 L160 160 Z" fill="#e8ecf5"/>
+      <rect x="146" y="104" width="28" height="26" rx="10" fill="#c68b5c"/>
+      <ellipse cx="124" cy="82" rx="6" ry="10" fill="#c98f60"/><ellipse cx="196" cy="82" rx="6" ry="10" fill="#c98f60"/>
+      <ellipse cx="160" cy="76" rx="35" ry="41" fill="url(#sk)"/>
+      <ellipse cx="148" cy="48" rx="15" ry="8" fill="#fff" opacity=".4"/>
+      <path d="M136 64 Q148 58 158 63 M164 63 Q174 58 185 64" stroke="#3a2418" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <rect x="130" y="66" width="27" height="19" rx="7" fill="url(#gl)"/><rect x="163" y="66" width="27" height="19" rx="7" fill="url(#gl)"/>
+      <path d="M157 72 Q160 69 163 72" stroke="#000" stroke-width="2.5" fill="none"/>
+      <path d="M126 72 L130 72 M190 72 L194 72" stroke="#000" stroke-width="2.5"/>
+      <path d="M135 70 L143 68 M168 70 L176 68" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+      <path d="M156 88 Q160 94 165 90" stroke="#a8693c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M130 94 Q160 126 190 94 Q160 108 130 94Z" fill="#2b1d16" opacity=".25"/>
+      <path d="M148 101 Q160 106 172 100" stroke="#6b2d20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <line x1="168" y1="101" x2="200" y2="108" stroke="#f6f0e4" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="196" y1="107" x2="201" y2="108" stroke="#ff6a1a" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#fff">
+        <circle cx="203" cy="105" r="3" opacity="0"><animate attributeName="cy" values="105;62" dur="2.6s" repeatCount="indefinite"/><animate attributeName="r" values="3;11" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.55;0" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="205" cy="105" r="3" opacity="0"><animate attributeName="cy" values="105;62" dur="2.6s" begin="1.3s" repeatCount="indefinite"/><animate attributeName="r" values="3;11" dur="2.6s" begin="1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.55;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></circle>
+      </g>
+      <rect x="0" y="190" width="320" height="50" fill="url(#wd)"/>
+      <rect x="0" y="188" width="320" height="5" fill="#b07a40"/>
+      <path d="M96 168 Q82 188 118 204" stroke="#2b3d66" stroke-width="24" fill="none" stroke-linecap="round"/>
+      <path d="M224 168 Q238 188 202 204" stroke="#2b3d66" stroke-width="24" fill="none" stroke-linecap="round"/>
+      <ellipse cx="116" cy="206" rx="14" ry="9" fill="url(#sk)"/><ellipse cx="204" cy="206" rx="14" ry="9" fill="url(#sk)"/>
+    </svg>
+    <div class="bub" id="bub">Đặt cược đê!</div>
+    <div class="shaker" id="shaker"><div class="plate"></div><div class="bowl" id="bowl"></div></div>
+    <div class="openTxt" id="openTxt">MỞ BÁT!</div>
+  </div>
+  <div class="tray" id="tray"></div>
+  <div class="timer"><span class="l" id="lbl">Đặt cược: 20s</span><div class="bar"><i id="bar"></i></div></div>
+  <div class="msg" id="msg">Chọn mức cược rồi bấm vào con vật</div>
+  <div class="board" id="board"></div>
+  <div class="tabs" id="chips"></div>
+  <div class="custom"><span>Số khác:</span><input id="cust" type="number" inputmode="numeric" min="1" placeholder="Tự điền"></div>
+  <button id="clear">Xoá cược</button>
+  <div class="info" id="info">Tổng cược: 0 xu</div>
+</div>
+
+<script>
+var ANI=[{n:"Bầu",e:"🎃"},{n:"Cua",e:"🦀"},{n:"Tôm",e:"🦐"},{n:"Cá",e:"🐟"},{n:"Gà",e:"🐓"},{n:"Nai",e:"🦌"}];
+var AMTS=[100,200,300,500,1000];
+var coins=10000,bets={},sel=100,phase="idle",t=0,tt=20,timer=null;
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return n.toLocaleString("vi-VN")};
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function total(){var s=0;for(var k in bets)s+=bets[k];return s}
+function say(s){$("msg").textContent=s}
+function bub(s){var b=$("bub");b.textContent=s;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
+
+$("go").onclick=function(){$("start").classList.add("hidden");$("game").classList.remove("hidden");startRound();timer=setInterval(tick,1000)};
+
+function buildChips(){
+  AMTS.forEach(function(a){
+    var b=document.createElement("button");b.className="chip";b.textContent=fmt(a);b.dataset.a=a;
+    b.onclick=function(){sel=a;$("cust").value="";refreshSel()};
+    $("chips").appendChild(b);
+  });
+}
+function refreshSel(){
+  var cv=parseInt($("cust").value,10);
+  [].forEach.call($("chips").children,function(c){c.classList.toggle("on",!(cv>0)&&+c.dataset.a===sel)});
+  $("cust").classList.toggle("on",cv>0);
+}
+$("cust").oninput=function(){var v=parseInt(this.value,10);if(v>0)sel=v;refreshSel()};
+
+function buildBoard(){
+  ANI.forEach(function(a,i){
+    var b=document.createElement("button");b.className="tile";b.id="t"+i;
+    b.innerHTML='<span class="e">'+a.e+'</span>'+a.n+'<span class="b"></span>';
+    b.onclick=function(){place(i)};
+    $("board").appendChild(b);
+  });
+}
+function place(i){
+  if(phase!=="bet"){say("Đã hết giờ đặt cược!");return}
+  var cv=parseInt($("cust").value,10),amt=cv>0?cv:sel;
+  if(total()+amt>coins){say("Không đủ xu để cược thêm "+fmt(amt)+"!");return}
+  bets[i]=(bets[i]||0)+amt;render();
+}
+function render(){
+  $("coins").textContent=fmt(coins);
+  ANI.forEach(function(_,i){$("t"+i).querySelector(".b").textContent=bets[i]?"Cược "+fmt(bets[i]):""});
+  $("info").textContent="Tổng cược: "+fmt(total())+" xu";
+  $("clear").disabled=phase!=="bet";
+}
+$("clear").onclick=function(){if(phase!=="bet")return;bets={};render()};
+
+function emptyTray(){$("tray").innerHTML='<div class="die empty">?</div><div class="die empty">?</div><div class="die empty">?</div>'}
+function clearMarks(){ANI.forEach(function(_,i){var e=$("t"+i);e.classList.remove("win");var x=e.querySelector(".x");if(x)x.remove()})}
+
+function startRound(){
+  if(coins<100){coins=10000}
+  bets={};clearMarks();emptyTray();
+  $("bowl").classList.remove("lift");
+  phase="bet";t=tt=20;bub("Đặt cược đê!");say("Chọn mức cược rồi bấm vào con vật");
+  render();ui();
+}
+function ui(){
+  var lab=phase==="bet"?"Đặt cược: "+t+"s":phase==="wait"?"Mở bát sau: "+t+"s":"Ván mới sau: "+t+"s";
+  $("lbl").textContent=lab;
+  var b=$("bar");b.style.width=(t/tt*100)+"%";b.className=t<=5?"r":"";
+}
+function tick(){
+  if(phase==="idle"||phase==="opening")return;
+  t--;
+  if(t<=0){
+    if(phase==="bet")toWait();
+    else if(phase==="wait")openBowl();
+    else if(phase==="result")startRound();
+    return;
+  }
+  if(phase==="bet"&&t===10)bub("Nhanh tay lên!");
+  ui();
+}
+async function toWait(){
+  phase="wait";t=tt=10;render();ui();bub("Hết cược! Chuẩn bị mở bát");
+  say(total()>0?"Đã khoá cược "+fmt(total())+" xu":"Bạn chưa đặt cược ván này");
+  $("shaker").classList.add("shake");
+  await sleep(2200);
+  $("shaker").classList.remove("shake");
+}
+async function openBowl(){
+  phase="opening";$("lbl").textContent="Mở bát!";$("bar").style.width="0%";
+  $("shaker").classList.remove("shake");
+  bub("Mở bát!");
+  $("bowl").classList.add("lift");
+  var ot=$("openTxt");ot.classList.remove("show");void ot.offsetWidth;ot.classList.add("show");
+  var res=[0,0,0].map(function(){return Math.floor(Math.random()*6)});
+  $("tray").innerHTML=res.map(function(){return '<div class="die toss">?</div>'}).join("");
+  var dice=[].slice.call($("tray").children);
+  var n=0,iv=setInterval(function(){
+    dice.forEach(function(d){d.textContent=ANI[Math.floor(Math.random()*6)].e});
+    if(++n>9){clearInterval(iv);dice.forEach(function(d,i){d.textContent=ANI[res[i]].e})}
+  },90);
+  await sleep(1400);
+  var cnt=[0,0,0,0,0,0];res.forEach(function(r){cnt[r]++});
+  var d=0;
+  for(var k in bets){
+    if(cnt[k]>0){d+=bets[k]*cnt[k];var e=$("t"+k);e.classList.add("win");
+      var x=document.createElement("span");x.className="x";x.textContent="x"+cnt[k];e.appendChild(x)}
+    else d-=bets[k];
+  }
+  var had=total()>0;coins+=d;bets={};
+  var names=res.map(function(r){return ANI[r].n}).join(" - ");
+  say(names+(had?" → "+(d>0?"Thắng +"+fmt(d):d<0?"Thua "+fmt(d):"Hoà vốn")+" xu":""));
+  if(coins<100){say(names+" → Hết xu! Ván sau tặng lại 10.000 xu.")}
+  phase="result";t=tt=6;render();ui();
+}
+
+buildChips();buildBoard();refreshSel();emptyTray();
+</script>
+</body>
+</html>
